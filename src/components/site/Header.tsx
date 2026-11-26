@@ -91,16 +91,21 @@ export function Header({ settings, categories }: HeaderProps) {
   };
 
   const [columnists, setColumnists] = useState<AppUser[]>([]);
+  const [columnistsLoaded, setColumnistsLoaded] = useState(false);
 
   useEffect(() => {
+    if (!isSheetOpen || columnistsLoaded) return;
     let isMounted = true;
     getColumnists().then(data => {
-      if (isMounted) setColumnists(data);
+      if (isMounted) {
+        setColumnists(data);
+        setColumnistsLoaded(true);
+      }
     }).catch(err => {
       console.warn("Error cargando columnistas en header:", err);
     });
     return () => { isMounted = false; };
-  }, []);
+  }, [isSheetOpen, columnistsLoaded]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -132,13 +137,18 @@ export function Header({ settings, categories }: HeaderProps) {
       <header className="sticky top-0 z-50 w-full bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
       {/* 1. TOP ROW: Fecha a la Izquierda | LOGO EN EL CENTRO | Selector + Buscar + SuscrÃ­bete + Perfil a la Derecha */}
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-2.5">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
           
           {/* Izquierda: Menu Movil + Fecha formal */}
-          <div className="flex items-center gap-2 lg:gap-4 flex-none sm:flex-1">
+          <div className="flex items-center gap-2 flex-none 2xl:flex-1 min-w-0">
             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="relative z-50 hover:bg-slate-100 dark:hover:bg-slate-900">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Abrir menú de navegación"
+                  className="relative z-50 shrink-0 hover:bg-slate-100 dark:hover:bg-slate-900"
+                >
                   <Menu className="h-6 w-6 text-slate-800 dark:text-slate-200" />
                 </Button>
               </SheetTrigger>
@@ -283,9 +293,16 @@ export function Header({ settings, categories }: HeaderProps) {
                 <div className="h-px bg-slate-200 dark:bg-slate-800" />
 
                 <div className="space-y-2">
-                  <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">
+                  <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">
                     INSTITUCIONAL
                   </h3>
+                  <Link
+                    href="/quienes-somos"
+                    onClick={() => setIsSheetOpen(false)}
+                    className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:text-primary py-1"
+                  >
+                    Quiénes Somos
+                  </Link>
                   <Link
                     href="/comunidad"
                     onClick={() => setIsSheetOpen(false)}
@@ -293,7 +310,13 @@ export function Header({ settings, categories }: HeaderProps) {
                   >
                     Nuestra Comunidad
                   </Link>
-
+                  <Link
+                    href="/contacto"
+                    onClick={() => setIsSheetOpen(false)}
+                    className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:text-primary py-1"
+                  >
+                    Contacto
+                  </Link>
                 </div>
               </div>
 
@@ -307,7 +330,7 @@ export function Header({ settings, categories }: HeaderProps) {
               </div>
             </SheetContent>
           </Sheet>
-            <div className="hidden lg:flex items-center gap-2 text-slate-500 dark:text-slate-400 font-headline">
+            <div className="hidden 2xl:flex items-center gap-2 text-slate-600 dark:text-slate-300 font-headline whitespace-nowrap">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-[11px] font-bold uppercase tracking-wider">
               {dateStr}
@@ -321,22 +344,22 @@ export function Header({ settings, categories }: HeaderProps) {
           </div>
 
           {/* Centro: LOGO OFICIAL AMPLIO, DESTACADO Y GRUESO */}
-          <div className="flex items-center justify-center flex-1 py-1 min-w-0">
-            <Link href="/" className="inline-flex items-center transition-transform hover:scale-[1.01] px-1 max-w-[260px] sm:max-w-none">
+          <div className="flex items-center justify-center flex-1 min-w-0 py-1">
+            <Link href="/" className="inline-flex items-center transition-transform hover:scale-[1.01] px-1">
               <Image
                 src={settings?.branding?.logoUrl || "/logo-horizontal.png"}
                 alt={settings?.branding?.siteName || "El Diario de la Diáspora"}
                 width={520}
                 height={140}
                 priority
-                style={{ height: `${settings?.branding?.logoHeight || 60}px`, width: 'auto' }}
-                className="w-auto h-auto max-h-[48px] sm:max-h-[64px] max-w-full object-contain dark:brightness-125 drop-shadow-xs"
+                
+                className="h-9 sm:h-12 md:h-14 w-auto max-w-[155px] sm:max-w-[235px] object-contain dark:brightness-125 drop-shadow-xs"
               />
             </Link>
           </div>
 
           {/* Derecha: Selector 4 Idiomas + Buscar + Boton SUSCRÍBETE + Perfil */}
-          <div className="flex items-center justify-end gap-2 sm:gap-3 flex-none sm:flex-1">
+          <div className="flex items-center justify-end gap-1.5 sm:gap-2.5 flex-none 2xl:flex-1 shrink-0">
             
             {/* SELECTOR DE IDIOMA */}
             <div className="hidden sm:flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-lg p-0.5 mr-1 sm:mr-2 shadow-2xs">

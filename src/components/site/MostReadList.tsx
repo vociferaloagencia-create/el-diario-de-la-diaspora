@@ -20,7 +20,7 @@ export function MostReadList({ items }: MostReadListProps) {
       <ul className="space-y-3.5">
         {items.slice(0, 4).map((item, index) => (
           <li key={item.href} className="flex items-start gap-3 group">
-            <span className="font-serif font-black text-2xl text-primary/40 dark:text-blue-400/40 leading-none pt-0.5 w-6 flex-shrink-0">
+            <span className="font-serif font-black text-2xl text-primary/80 dark:text-blue-400/80 leading-none pt-0.5 w-6 flex-shrink-0">
               0{index + 1}
             </span>
             <Link href={item.href} className="flex-1">

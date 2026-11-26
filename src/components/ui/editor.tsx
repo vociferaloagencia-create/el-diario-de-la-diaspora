@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useState, useRef, useEffect } from 'react';
+import React, { useCallback, useState, useRef, useEffect, useId } from 'react';
 import {
   Bold,
   Italic,
@@ -231,9 +231,10 @@ interface ToolbarProps {
   editor: TipTapEditor | null;
   isFullscreen: boolean;
   onToggleFullscreen: () => void;
+  uploadInputId: string;
 }
 
-const Toolbar = ({ editor, isFullscreen, onToggleFullscreen }: ToolbarProps) => {
+const Toolbar = ({ editor, isFullscreen, onToggleFullscreen, uploadInputId }: ToolbarProps) => {
   const { toast } = useToast();
 
   const handleImageUpload = useCallback(
@@ -440,14 +441,14 @@ const Toolbar = ({ editor, isFullscreen, onToggleFullscreen }: ToolbarProps) => 
         <div className="h-5 w-px bg-border mx-0.5" />
 
         <label
-          htmlFor="article-editor-image-upload"
+          htmlFor={uploadInputId}
           className="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 px-2.5 cursor-pointer select-none transition-colors"
           title="Insertar foto dentro del texto"
         >
           <ImageIcon className="h-4 w-4 pointer-events-none" />
         </label>
         <input
-          id="article-editor-image-upload"
+          id={uploadInputId}
           type="file"
           accept="image/*"
           className="sr-only"
@@ -474,10 +475,12 @@ const Toolbar = ({ editor, isFullscreen, onToggleFullscreen }: ToolbarProps) => 
 export interface EditorProps {
   value: string;
   onChange: (value: string) => void;
+  minHeightClass?: string;
 }
 
-export const Editor = ({ value, onChange }: EditorProps) => {
+export const Editor = ({ value, onChange, minHeightClass = 'min-h-[400px]' }: EditorProps) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const uploadInputId = useId();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -490,6 +493,7 @@ export const Editor = ({ value, onChange }: EditorProps) => {
   }, [isFullscreen]);
 
   const editor = useEditor({
+    immediatelyRender: false,
     extensions: [
       StarterKit.configure({
         heading: {
@@ -510,13 +514,20 @@ export const Editor = ({ value, onChange }: EditorProps) => {
     editorProps: {
       attributes: {
         class:
-          'prose dark:prose-invert min-h-[400px] w-full max-w-none rounded-md rounded-t-none border border-input bg-background px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+          `prose dark:prose-invert ${minHeightClass} w-full max-w-none rounded-md rounded-t-none border border-input bg-background px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50`,
       },
     },
     onUpdate({ editor }) {
       onChange(editor.getHTML());
     },
   });
+
+  useEffect(() => {
+    if (!editor) return;
+    if (value !== editor.getHTML()) {
+      editor.commands.setContent(value || '', false);
+    }
+  }, [editor, value]);
 
   return (
     <div
@@ -530,6 +541,7 @@ export const Editor = ({ value, onChange }: EditorProps) => {
         editor={editor}
         isFullscreen={isFullscreen}
         onToggleFullscreen={() => setIsFullscreen((prev) => !prev)}
+        uploadInputId={uploadInputId}
       />
       <div className={isFullscreen ? 'flex-1 overflow-y-auto max-w-4xl mx-auto w-full pt-4' : ''}>
         <EditorContent editor={editor} />

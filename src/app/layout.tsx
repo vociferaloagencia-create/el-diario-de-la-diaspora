@@ -1,18 +1,34 @@
 import type { Metadata } from 'next';
+import { Inter, Newsreader } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { CookieConsentBanner } from "@/components/site/CookieConsentBanner";
-import { getSiteSettings } from '@/lib/firestore';
+import { getCachedSiteSettings } from '@/lib/server-data';
 import { AuthProvider } from '@/hooks/use-auth';
 
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '800'],
+  variable: '--font-newsreader',
+  display: 'swap',
+});
+
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSiteSettings();
+  const settings = await getCachedSiteSettings();
   const rawTagline = settings?.branding?.tagline || 'Información independiente.';
   const description = rawTagline.replace(/de la comunidad hispana e internacional/gi, '').trim() || 'Información independiente.';
   const fixedTitle = 'El Diario de la Diáspora: Últimas Noticias';
   const siteName = 'El Diario de la Diáspora';
 
   return {
+    metadataBase: new URL('https://www.eldiariodeladiaspora.com'),
     title: {
       default: fixedTitle,
       template: `%s | ${siteName}`,
@@ -46,11 +62,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning className={`${inter.variable} ${newsreader.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5775211801944130"

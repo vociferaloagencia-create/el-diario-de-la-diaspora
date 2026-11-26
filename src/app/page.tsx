@@ -1,6 +1,7 @@
 import { Header } from "@/components/site/Header";
 import { HomePageClient } from "@/components/site/HomePageClient";
-import { getHeroArticles, getLatestArticles, getMostReadArticles, getSiteSettings, getCategories } from "@/lib/firestore";
+import { getHeroArticles, getLatestArticles, getMostReadArticles } from "@/lib/firestore";
+import { getCachedSiteSettings, getCachedCategories } from "@/lib/server-data";
 import type { Article, Category } from "@/lib/types";
 import { Footer } from "@/components/site/Footer";
 
@@ -8,12 +9,12 @@ export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   const [settings, sortedHeroes, latestPublished, mostReadArticles, categories] = await Promise.all([
-    getSiteSettings(),
+    getCachedSiteSettings(),
     getHeroArticles(),
     getLatestArticles(50),
     getMostReadArticles(),
-    getCategories(),
-  ]) as [Awaited<ReturnType<typeof getSiteSettings>>, Article[], Article[], Article[], Category[]];
+    getCachedCategories(),
+  ]) as [Awaited<ReturnType<typeof getCachedSiteSettings>>, Article[], Article[], Article[], Category[]];
 
   let latestArticles: Article[] = [];
 

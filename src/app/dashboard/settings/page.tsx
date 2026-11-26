@@ -8,6 +8,7 @@ const settingsSections = [
   { href: "/dashboard/settings/articlepage", label: "Artículo", description: "Elementos en las páginas de artículo", icon: FileText, color: "text-violet-600 bg-violet-100 dark:bg-violet-900/30" },
   { href: "/dashboard/settings/ads", label: "Anuncios", description: "Espacios publicitarios del sitio", icon: Megaphone, color: "text-amber-600 bg-amber-100 dark:bg-amber-900/30" },
   { href: "/dashboard/settings/footer", label: "Pie de Página", description: "Copyright y enlaces del footer", icon: ArrowDownToLine, color: "text-rose-600 bg-rose-100 dark:bg-rose-900/30" },
+  { href: "/dashboard/settings/pages", label: "Páginas Legales", description: "Quiénes Somos, Términos y Privacidad", icon: FileText, color: "text-teal-600 bg-teal-100 dark:bg-teal-900/30" },
   { href: "/dashboard/settings/navigation", label: "Navegación", description: "Menú principal del sitio", icon: Menu, color: "text-indigo-600 bg-indigo-100 dark:bg-indigo-900/30" },
 ];
 

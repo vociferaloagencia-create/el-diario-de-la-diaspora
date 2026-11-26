@@ -26,6 +26,7 @@ export function HeroPrincipal({ article }: HeroPrincipalProps) {
           alt={article.title}
           fill
           priority
+          fetchPriority="high"
           sizes="(max-width: 1280px) 100vw, 65vw"
           className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />

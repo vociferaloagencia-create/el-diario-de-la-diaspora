@@ -11,38 +11,47 @@ interface AdBannerProps {
 }
 
 export const AdBanner = ({ ad, adName, slug }: AdBannerProps) => {
-    if (ad && ad.enabled && ad.imageUrl) {
-        const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-            if (ad.linkUrl) {
-                e.preventDefault();
-                trackAdClick(adName, slug, ad.linkUrl);
-                window.open(ad.linkUrl, '_blank');
-            }
-        };
+    if (!ad || !ad.enabled || !ad.imageUrl) {
+        return null;
+    }
 
-        return (
-            <div className="w-full my-6">
-                <a 
-                  href={ad.linkUrl}
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+    const cleanLink = ad.linkUrl?.trim();
+    const hasValidLink = Boolean(cleanLink && cleanLink !== '#');
+
+    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        if (hasValidLink && cleanLink) {
+            e.preventDefault();
+            trackAdClick(adName, slug, cleanLink);
+            window.open(cleanLink, '_blank', 'noopener,noreferrer');
+        }
+    };
+
+    const bannerContent = (
+        <img
+          src={ad.imageUrl}
+          alt={ad.label || "Espacio patrocinado"}
+          className="w-full h-auto object-contain"
+        />
+    );
+
+    return (
+        <div className="w-full my-6">
+            {hasValidLink ? (
+                <a
+                  href={cleanLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={ad.label || "Espacio patrocinado"}
                   className="block w-full max-h-40 bg-slate-200 dark:bg-slate-800 rounded-lg overflow-hidden flex justify-center items-center"
                   onClick={handleClick}
                 >
-                    <img src={ad.imageUrl} alt="Advertisement" className="w-full h-auto object-contain" />
+                    {bannerContent}
                 </a>
-            </div>
-        );
-    }
-
-    return (
-        <div className="w-full my-6 p-4 bg-amber-500/5 dark:bg-amber-950/20 border border-dashed border-amber-500/40 rounded-xl text-center flex flex-col items-center justify-center">
-            <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 mb-1">
-                PUBLICIDAD GOOGLE ADSENSE
-            </span>
-            <span className="text-xs font-mono text-slate-700 dark:text-slate-300 font-semibold">
-                728 x 90 px (Leaderboard en Artículo)
-            </span>
+            ) : (
+                <div className="block w-full max-h-40 bg-slate-200 dark:bg-slate-800 rounded-lg overflow-hidden flex justify-center items-center">
+                    {bannerContent}
+                </div>
+            )}
         </div>
     );
 };

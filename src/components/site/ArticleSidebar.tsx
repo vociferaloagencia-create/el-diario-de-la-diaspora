@@ -13,26 +13,36 @@ const AdWidget = ({ ad, adName, onAdClick }: AdWidgetProps) => {
     if (!ad || !ad.enabled || !ad.imageUrl) {
         return null;
     }
-    
+
+    const cleanLink = ad.linkUrl?.trim();
+    const hasValidLink = Boolean(cleanLink && cleanLink !== '#');
+
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-      if (onAdClick && ad.linkUrl) {
+      if (onAdClick && hasValidLink && cleanLink) {
         e.preventDefault();
-        onAdClick(adName, ad.linkUrl);
-        window.open(ad.linkUrl, '_blank');
+        onAdClick(adName, cleanLink);
+        window.open(cleanLink, '_blank', 'noopener,noreferrer');
       }
     };
 
     return (
          <div className="bg-slate-200 dark:bg-slate-800 rounded-lg flex justify-center items-center text-center overflow-hidden border border-slate-200 dark:border-slate-800">
-            <a 
-              href={ad.linkUrl}
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="w-full h-full"
-              onClick={handleClick}
-            >
-                <img src={ad.imageUrl} alt="Advertisement" className="w-full h-full object-cover" />
-            </a>
+            {hasValidLink ? (
+              <a 
+                href={cleanLink}
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label={ad.label || "Espacio patrocinado"}
+                className="w-full h-full"
+                onClick={handleClick}
+              >
+                  <img src={ad.imageUrl} alt={ad.label || "Espacio patrocinado"} className="w-full h-full object-cover" />
+              </a>
+            ) : (
+              <div className="w-full h-full">
+                  <img src={ad.imageUrl} alt={ad.label || "Espacio patrocinado"} className="w-full h-full object-cover" />
+              </div>
+            )}
         </div>
     )
 }

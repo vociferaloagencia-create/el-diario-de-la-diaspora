@@ -208,6 +208,21 @@ if (typeof window !== "undefined" && typeof Node === "function" && Node.prototyp
   };
 }
 
+function ensureGoogleTranslateScript() {
+  if (typeof window === "undefined") return;
+  window.googleTranslateElementInit = initializeGoogleTranslate;
+
+  if (window.google?.translate?.TranslateElement) {
+    initializeGoogleTranslate();
+  } else if (!document.getElementById("google-translate-script")) {
+    const script = document.createElement("script");
+    script.id = "google-translate-script";
+    script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    script.async = true;
+    document.body.appendChild(script);
+  }
+}
+
 export function setPageLanguage(lang: SupportedLanguage) {
   const targetCode = LANG_CODE_MAP[lang] || "es";
 
@@ -220,6 +235,7 @@ export function setPageLanguage(lang: SupportedLanguage) {
       clearGoogleTranslateCookie();
     } else {
       writeGoogleTranslateCookie(targetCode);
+      ensureGoogleTranslateScript();
     }
 
     try {
@@ -228,7 +244,9 @@ export function setPageLanguage(lang: SupportedLanguage) {
       // ignore
     }
 
-    applyGoogleTranslateLanguage(targetCode);
+    if (targetCode !== "es" || translateElementInitialized) {
+      applyGoogleTranslateLanguage(targetCode);
+    }
   }
 }
 
@@ -239,16 +257,9 @@ export function LanguageTranslator() {
     setMounted(true);
     if (typeof window === "undefined") return;
 
-    window.googleTranslateElementInit = initializeGoogleTranslate;
-
-    if (window.google?.translate?.TranslateElement) {
-      initializeGoogleTranslate();
-    } else if (!document.getElementById("google-translate-script")) {
-      const script = document.createElement("script");
-      script.id = "google-translate-script";
-      script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      script.async = true;
-      document.body.appendChild(script);
+    // Only load Google Translate script when the user has selected a non-Spanish language.
+    if (readSavedLanguage() !== "ES") {
+      ensureGoogleTranslateScript();
     }
   }, []);
 

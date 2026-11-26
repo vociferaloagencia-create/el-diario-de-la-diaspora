@@ -32,6 +32,7 @@ function SettingsSubMenu() {
         { href: "/dashboard/settings/homepage", label: "Portada", icon: Home },
         { href: "/dashboard/settings/ticker", label: "Última Hora", icon: Flame },
         { href: "/dashboard/settings/comunidad", label: "Nuestra Comunidad", icon: Users },
+        { href: "/dashboard/settings/pages", label: "Páginas Legales", icon: FileText },
         { href: "/dashboard/settings/articlepage", label: "Artículo", icon: FileText },
         { href: "/dashboard/settings/navigation", label: "Menú", icon: Menu },
       ]

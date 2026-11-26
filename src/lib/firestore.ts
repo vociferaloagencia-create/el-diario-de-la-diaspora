@@ -329,7 +329,7 @@ export async function getAllArticles(): Promise<Article[]> {
   if (isIsolatedMode) return [];
   try {
     const q = query(collection(db, "articles"), orderBy('publishedAt', 'desc'));
-    const snapshot = await withTimeout(getDocs(q), 2000);
+    const snapshot = await withTimeout(getDocs(q), 6000);
     const articles = snapshot.docs.map(d => serializeFirestoreDoc({ _id: d.id, ...d.data() }) as Article);
     return articles;
   } catch (error) {

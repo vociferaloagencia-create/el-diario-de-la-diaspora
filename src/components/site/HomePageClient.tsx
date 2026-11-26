@@ -105,9 +105,10 @@ export function HomePageClient({
 
             {adTop?.enabled && adTop.imageUrl && (
               <SideHighlightAd
+                title={adTop.label || "Anuncio lateral superior"}
                 imageUrl={adTop.imageUrl}
-                linkUrl={adTop.linkUrl || '#'}
-                onAdClick={() => handleAdClick('sidebarMiddle', adTop.linkUrl!)}
+                linkUrl={adTop.linkUrl}
+                onAdClick={adTop.linkUrl && adTop.linkUrl !== '#' ? () => handleAdClick('sidebarMiddle', adTop.linkUrl!) : undefined}
               />
             )}
 
@@ -115,9 +116,10 @@ export function HomePageClient({
 
             {adBottom?.enabled && adBottom.imageUrl && (
               <SideHighlightAd
+                title={adBottom.label || "Anuncio lateral inferior"}
                 imageUrl={adBottom.imageUrl}
-                linkUrl={adBottom.linkUrl || '#'}
-                onAdClick={() => handleAdClick('sidebarBottom', adBottom.linkUrl!)}
+                linkUrl={adBottom.linkUrl}
+                onAdClick={adBottom.linkUrl && adBottom.linkUrl !== '#' ? () => handleAdClick('sidebarBottom', adBottom.linkUrl!) : undefined}
               />
             )}
           </aside>

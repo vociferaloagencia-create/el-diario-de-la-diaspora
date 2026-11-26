@@ -1,11 +1,11 @@
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { getSiteSettings, getCategories } from "@/lib/firestore";
+import { getCachedSiteSettings, getCachedCategories } from "@/lib/server-data";
 import { Mail, Send, Phone, MapPin, ShieldCheck, Newspaper, UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
-  title: "Contacto | El Diario de la Diáspora",
+  title: "Contacto",
   description: "Contacta con la redacción y administración de El Diario de la Diáspora. Correos corporativos y atención al lector.",
 };
 
@@ -16,8 +16,8 @@ const corporateEmails = [
 
 export default async function ContactoPage() {
   const [settings, categories] = await Promise.all([
-    getSiteSettings(),
-    getCategories(),
+    getCachedSiteSettings(),
+    getCachedCategories(),
   ]);
 
   return (

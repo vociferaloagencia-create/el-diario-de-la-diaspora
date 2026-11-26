@@ -10,9 +10,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Space Grotesk', 'sans-serif'],
-        display: ['Newsreader', 'serif'],
+        body: ['var(--font-inter)', 'Inter', 'sans-serif'],
+        headline: ['var(--font-inter)', 'Inter', 'sans-serif'],
+        display: ['var(--font-newsreader)', 'Newsreader', 'serif'],
+        serif: ['var(--font-newsreader)', 'Newsreader', 'serif'],
         code: ['monospace'],
       },
       colors: {

@@ -162,6 +162,20 @@ export interface TickerSettings {
   customUrl?: string;
 }
 
+export interface LegalPagesSettings {
+  aboutTitle?: string;
+  aboutIntro?: string;
+  aboutMission?: string;
+  aboutPrinciples?: string;
+  aboutBody?: string;
+  termsTitle?: string;
+  termsUpdatedAt?: string;
+  termsBody?: string;
+  privacyTitle?: string;
+  privacyUpdatedAt?: string;
+  privacyBody?: string;
+}
+
 export interface SiteSettings {
   _id?: 'site';
   branding: BrandingSettings;
@@ -174,6 +188,7 @@ export interface SiteSettings {
   navigation?: { items: NavItem[] };
   community?: CommunitySettings;
   ticker?: TickerSettings;
+  legalPages?: LegalPagesSettings;
 }
 
 
